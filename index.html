@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:;" />
+  <title>EcoTrace — AI Carbon Footprint Assistant</title>
+  <meta name="description" content="AI-powered carbon footprint assistant. Track, understand, and reduce your personal emissions through smart insights and a personalised roadmap." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-leaf">🌿</span>
+        <span class="logo-text">EcoTrace</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#tracker"   class="nav-link">Tracker</a>
+        <a href="#assistant" class="nav-link">Assistant</a>
+        <a href="#insights"  class="nav-link">Insights</a>
+        <a href="#tips"      class="nav-link">Tips</a>
+        <a href="#goal"      class="nav-link">Goal</a>
+        <a href="#pledge"    class="nav-link">Pledge</a>
+      </nav>
+      <button class="btn btn-primary" id="btn-start">Start Tracking</button>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-tag">AI-Powered Carbon Awareness Platform</div>
+        <h1 class="hero-title">Your choices shape<br><span class="hero-accent">the planet's future</span></h1>
+        <p class="hero-sub">Calculate your carbon footprint instantly. Get AI-driven insights and a personalised reduction roadmap — no sign-up needed.</p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num">4.7t</span>
+            <span class="hero-stat-label">Global avg CO₂/person/yr</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">1.9t</span>
+            <span class="hero-stat-label">India avg CO₂/person/yr</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">2.0t</span>
+            <span class="hero-stat-label">Paris 2030 target</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tracker -->
+    <section class="section" id="tracker">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Calculate your footprint</h2>
+          <p class="section-sub">Adjust the sliders to reflect your lifestyle. Your total updates instantly.</p>
+        </div>
+
+        <div class="tracker-grid">
+          <div class="card sliders-card">
+            <div class="card-title-row">
+              <h3 class="card-title">Daily activities</h3>
+              <button class="btn btn-outline btn-sm" id="btn-save-snapshot">📸 Save snapshot</button>
+            </div>
+
+            <div class="slider-group" data-category="transport">
+              <div class="slider-meta">
+                <span class="slider-icon" aria-hidden="true">🚗</span>
+                <span class="slider-name">Car travel</span>
+                <span class="slider-val" id="val-drive">30 km/day</span>
+              </div>
+              <input type="range" class="slider" id="s-drive" min="0" max="150" step="1" value="30" aria-label="Car travel in km per day" />
+              <div class="slider-range-labels"><span>0</span><span>150 km</span></div>
+            </div>
+
+            <div class="slider-group" data-category="aviation">
+              <div class="slider-meta">
+                <span class="slider-icon" aria-hidden="true">✈️</span>
+                <span class="slider-name">Flights</span>
+                <span class="slider-val" id="val-fly">10 hrs/yr</span>
+              </div>
+              <input type="range" class="slider" id="s-fly" min="0" max="100" step="1" value="10" aria-label="Flight hours per year" />
+              <div class="slider-range-labels"><span>0</span><span>100 hrs</span></div>
+            </div>
+
+            <div class="slider-group" data-category="energy">
+              <div class="slider-meta">
+                <span class="slider-icon" aria-hidden="true">⚡</span>
+                <span class="slider-name">Electricity</span>
+                <span class="slider-val" id="val-elec">250 kWh/mo</span>
+              </div>
+              <input type="range" class="slider" id="s-elec" min="0" max="1000" step="10" value="250" aria-label="Electricity use in kWh per month" />
+              <div class="slider-range-labels"><span>0</span><span>1000 kWh</span></div>
+            </div>
+
+            <div class="slider-group" data-category="diet">
+              <div class="slider-meta">
+                <span class="slider-icon" aria-hidden="true">🥩</span>
+                <span class="slider-name">Meat meals</span>
+                <span class="slider-val" id="val-meat">7 meals/wk</span>
+              </div>
+              <input type="range" class="slider" id="s-meat" min="0" max="21" step="1" value="7" aria-label="Meat meals per week" />
+              <div class="slider-range-labels"><span>0</span><span>21 meals</span></div>
+            </div>
+
+            <div class="slider-group" data-category="shopping">
+              <div class="slider-meta">
+                <span class="slider-icon" aria-hidden="true">🛍️</span>
+                <span class="slider-name">Shopping</span>
+                <span class="slider-val" id="val-shop">5 items/mo</span>
+              </div>
+              <input type="range" class="slider" id="s-shop" min="0" max="30" step="1" value="5" aria-label="New items purchased per month" />
+              <div class="slider-range-labels"><span>0</span><span>30 items</span></div>
+            </div>
+          </div>
+
+          <!-- Live Result Panel -->
+          <div class="result-panel">
+            <div class="card total-card">
+              <div class="total-label">Your annual footprint</div>
+              <div class="total-num" id="total-num" aria-live="polite" aria-atomic="true">—</div>
+              <div class="total-unit">tonnes CO₂e / year</div>
+              <div class="score-bar-wrap">
+                <div class="score-bar" role="progressbar" aria-label="Sustainability score" aria-valuemin="0" aria-valuemax="100">
+                  <div class="score-fill" id="score-fill"></div>
+                </div>
+                <div class="score-label-row">
+                  <span>High impact</span>
+                  <span class="score-verdict" id="score-verdict">—</span>
+                  <span>Low impact</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <span class="metric-label">vs. India avg</span>
+                <span class="metric-val" id="m-india">—</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">vs. Global avg</span>
+                <span class="metric-val" id="m-global">—</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">Trees to offset</span>
+                <span class="metric-val" id="m-trees">—</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">From Paris target</span>
+                <span class="metric-val" id="m-paris">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Assistant -->
+    <section class="section section-alt" id="assistant">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Ask the EcoTrace Assistant</h2>
+          <p class="section-sub">Get personalised insights based on your current footprint. Ask anything — it reads your slider values in real time.</p>
+        </div>
+        <div class="chat-wrap">
+          <div class="chat-window" id="chat-window" role="log" aria-live="polite" aria-label="Assistant conversation"></div>
+          <div class="chat-chips" aria-label="Quick questions">
+            <button class="chip" data-q="What is my biggest emission source?">Biggest source?</button>
+            <button class="chip" data-q="How can I reduce my carbon footprint?">How to reduce?</button>
+            <button class="chip" data-q="Am I above or below the India average?">vs India avg?</button>
+            <button class="chip" data-q="How many trees do I need to offset my footprint?">Trees to offset?</button>
+            <button class="chip" data-q="Am I on track for the Paris 2030 target?">Paris target?</button>
+          </div>
+          <div class="chat-input-row">
+            <input
+              type="text"
+              id="chat-input"
+              class="chat-input"
+              placeholder="Ask anything about your footprint…"
+              aria-label="Ask the assistant"
+              maxlength="200"
+            />
+            <button class="btn btn-primary" id="btn-send">Send</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Breakdown Insights -->
+    <section class="section" id="insights">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Where it comes from</h2>
+          <p class="section-sub">Your emissions broken down by category. The longest bar = your biggest opportunity.</p>
+        </div>
+        <div class="card breakdown-card">
+          <div id="breakdown-bars"></div>
+          <div class="equivalents" id="equivalents"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tips -->
+    <section class="section section-alt" id="tips">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Personalised tips</h2>
+          <p class="section-sub">Sorted by what will help you the most, based on your footprint.</p>
+        </div>
+        <div class="tips-grid" id="tips-grid"></div>
+      </div>
+    </section>
+
+    <!-- Goal & Roadmap -->
+    <section class="section" id="goal">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Set a reduction goal</h2>
+          <p class="section-sub">Choose a target and get a personalised roadmap showing exactly what to change.</p>
+        </div>
+        <div class="goal-wrap">
+          <div class="card goal-card">
+            <div class="goal-presets" role="group" aria-label="Preset targets">
+              <button class="goal-preset" data-target="1.5">1.5t — Ambitious</button>
+              <button class="goal-preset" data-target="2.0">2.0t — Paris 2030</button>
+              <button class="goal-preset" data-target="3.0">3.0t — Moderate</button>
+            </div>
+            <div class="goal-custom">
+              <label for="goal-input" class="goal-custom-label">Or set a custom target:</label>
+              <div class="goal-custom-row">
+                <input type="number" id="goal-input" class="goal-input" min="0.1" max="20" step="0.1" placeholder="e.g. 2.5" aria-label="Target tonnes CO₂e per year" />
+                <span class="goal-unit">t CO₂e/yr</span>
+                <button class="btn btn-primary" id="btn-set-goal">Set goal</button>
+              </div>
+            </div>
+            <div class="goal-result" id="goal-result" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Snapshot History -->
+    <section class="section section-alt" id="history">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Snapshot history</h2>
+          <p class="section-sub">Save your footprint over time and track your progress. Hit "Save snapshot" in the tracker above.</p>
+        </div>
+        <div id="history-list" class="history-list" aria-live="polite"></div>
+        <p class="history-empty" id="history-empty">No snapshots yet — hit <strong>📸 Save snapshot</strong> in the tracker to record your current footprint.</p>
+      </div>
+    </section>
+
+    <!-- Pledge -->
+    <section class="section" id="pledge">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Make a pledge</h2>
+          <p class="section-sub">Commit to one change. Share it. Hold yourself accountable.</p>
+        </div>
+        <div class="pledge-wrap">
+          <div class="card pledge-card">
+            <label class="pledge-label" for="pledge-select">I pledge to:</label>
+            <select id="pledge-select" class="pledge-select" aria-label="Choose a pledge">
+              <option value="">— choose a commitment —</option>
+              <option value="Use public transit at least 3 days a week">Use public transit at least 3 days a week</option>
+              <option value="Go meat-free on Mondays, Wednesdays, and Fridays">Go meat-free on Mondays, Wednesdays, and Fridays</option>
+              <option value="Reduce my electricity use by 20% this month">Reduce my electricity use by 20% this month</option>
+              <option value="Take zero flights for the next 6 months">Take zero flights for the next 6 months</option>
+              <option value="Buy only secondhand clothing for 90 days">Buy only secondhand clothing for 90 days</option>
+              <option value="Plant 5 trees this month">Plant 5 trees this month</option>
+            </select>
+            <div class="pledge-actions">
+              <button class="btn btn-primary" id="pledge-btn">Commit to my pledge</button>
+            </div>
+            <div class="pledge-result" id="pledge-result" style="display:none" aria-live="polite">
+              <div class="pledge-check">✅</div>
+              <p class="pledge-done" id="pledge-done-text"></p>
+              <p class="pledge-share">Share your pledge:</p>
+              <div class="share-btns">
+                <button class="btn btn-outline" id="btn-share-twitter">Share on X/Twitter</button>
+                <button class="btn btn-outline" id="btn-copy-pledge">Copy text</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-leaf">🌿</span>
+        <span>EcoTrace</span>
+      </div>
+      <p class="footer-note">Emission factors sourced from IPCC AR6, EPA, and Our World in Data. Built for PromptWars — Hack2Skill Hackathon.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
